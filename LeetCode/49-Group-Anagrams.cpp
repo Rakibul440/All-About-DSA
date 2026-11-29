@@ -27,22 +27,24 @@ vector<vector<string>> groupAnagrams(vector<string>& strs) {
     
     for(int i = 0 ; i<strs.size();i++){
 
-        if(anagrams.find(strs[i]) != anagrams.end()){
+        // find if key exist || anagram's key exist
+        bool found = false;
+        for(auto it : anagrams){
+            if(isAnagram(it.first,strs[i])){
+                found = true;
+                break;
+            }
+        }
+
+        if(found){
             continue;
         }
 
         anagrams[strs[i]] = {strs[i]};
-        string word = strs[i];
-        sort(word.begin(),word.end());
 
         for(int j = i+1; j < strs.size();j++){
-
-            string str2 = strs[j];
-            sort(str2.begin(),str2.end());
-
-            if(word==str2){
+            if(isAnagram(strs[i],strs[j])){
                 anagrams[strs[i]].push_back(strs[j]);
-                strs[j] = strs[i];
             }
         }
 
@@ -54,9 +56,9 @@ vector<vector<string>> groupAnagrams(vector<string>& strs) {
 
 int main(){
 
-    // vector<string> strs = {"eat", "tea", "tan", "ate", "nat", "bat"};
+    vector<string> strs = {"eat", "tea", "tan", "ate", "nat", "bat"};
     // vector<string> strs = {""};
-    vector<string> strs = {"a"};
+    // vector<string> strs = {"a"};
 
     vector<vector<string>> groupAnagramsR = groupAnagrams(strs);
 
