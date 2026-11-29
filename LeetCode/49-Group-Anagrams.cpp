@@ -21,7 +21,7 @@ bool isAnagram(string str1,string str2){
     return true;
 }
 
-vector<vector<string>> groupAnagrams(vector<string>& strs) {
+vector<vector<string>> groupAnagrams_brute(vector<string>& strs) {
     vector<vector<string>> result;
     unordered_map<string ,vector<string>> anagrams;
     
@@ -54,6 +54,22 @@ vector<vector<string>> groupAnagrams(vector<string>& strs) {
     return result;
 }
 
+   vector<vector<string>> groupAnagrams(vector<string>& strs) {
+    vector<vector<string>> result;
+    unordered_map<string ,vector<string>> anagrams;
+    
+    for(auto word : strs){
+        string q = word;
+        sort(q.begin(),q.end());
+        anagrams[q].push_back(word);
+    }
+
+    for(auto q : anagrams){
+        result.push_back(q.second);
+    }
+
+    return result;
+}
 int main(){
 
     vector<string> strs = {"eat", "tea", "tan", "ate", "nat", "bat"};
