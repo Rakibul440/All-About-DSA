@@ -12,7 +12,24 @@ Node * head;
 Node * getnode(int);
 void BuildList(int[],int);
 void Display(Node *);
-void ReverseByValue(Node * head);
+void ReverseByValue(Node * h);
+void Reverse(Node * h);
+
+// using sliding pointers
+void Reverse(Node * h){
+    Node *r = nullptr , *q = nullptr , *p = h;
+
+
+    while (p != nullptr)
+    {
+        r = q;
+        q = p;
+        p=p->next;
+        q->next = r;  // Reverse links
+    }
+
+    head = q; // assign new head pointer   
+}
 
 int main(){
     int arr[] = {2,8,9,74};
@@ -21,20 +38,21 @@ int main(){
     BuildList(arr,size);
     Display(head);
 
-    ReverseByValue(head);
+    // ReverseByValue(head); // reverse only data of nodes
+    Reverse(head); // reverse by links
     Display(head);
 
     return 0;
 }
 
-void ReverseByValue(Node * head){
+void ReverseByValue(Node * h){
     vector<int> A;
     int i = 0;
-    Node *p = head;
-    while(head != nullptr){
-        A.push_back(head->data);
+    Node *p = h;
+    while(h != nullptr){
+        A.push_back(h->data);
         i++;
-        head = head->next;
+        h = h->next;
     }
     
     for(auto  x : A){
