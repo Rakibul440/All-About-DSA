@@ -1,4 +1,5 @@
 #include <iostream>
+#include <bits/stdc++.h>
 using namespace std;
 
 struct Node {
@@ -11,7 +12,7 @@ Node * head;
 Node * getnode(int);
 void BuildList(int[],int);
 void Display(Node *);
-
+void ReverseByValue(Node * head);
 
 int main(){
     int arr[] = {2,8,9,74};
@@ -20,8 +21,35 @@ int main(){
     BuildList(arr,size);
     Display(head);
 
+    ReverseByValue(head);
+    Display(head);
 
     return 0;
+}
+
+void ReverseByValue(Node * head){
+    vector<int> A;
+    int i = 0;
+    Node *p = head;
+    while(head != nullptr){
+        A.push_back(head->data);
+        i++;
+        head = head->next;
+    }
+    
+    for(auto  x : A){
+        cout << x << " ";
+    }
+
+    cout << "\n";
+
+    i--;
+    while (p!=nullptr)
+    {
+        p->data = A[i--];
+        p = p->next;
+    }
+    
 }
 
 void BuildList(int arr[],int n){
