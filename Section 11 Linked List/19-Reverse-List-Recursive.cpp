@@ -24,7 +24,7 @@ class LinkedList{
 
 
         void create(vector<int>);
-        void Reverse(Node * &);
+        void Reverse();
         void Display();
 
 
@@ -41,8 +41,25 @@ int main(){
     list.Display();
     list2.Display();
 
+    list.Reverse();
+    list.Display();
+
 
     return 0;
+}
+
+void LinkedList :: Reverse(){
+    Node *p = head;
+    Node *q = nullptr;
+    Node *r = nullptr;
+
+    while(p){
+        r = q;
+        q = p;
+        p=p->next;
+        q->next = r;
+    }
+    head = q;
 }
 
 void LinkedList :: create(vector<int> A){
