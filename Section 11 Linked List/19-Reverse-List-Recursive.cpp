@@ -25,7 +25,7 @@ class LinkedList{
 
         void create(vector<int>);
         void Reverse();
-        void RecursiveReverse(Node * h);
+        void RecursiveReverse(Node * q , Node *p);
         Node * getHead();
         void Display();
 
@@ -45,14 +45,29 @@ int main(){
     cout << "H : " << H << endl;
 
     list.Display();
-    list2.Display();
-
+    
     list.Reverse();
     list.Display();
+
+    
+    list2.Display();
+    list2.RecursiveReverse(nullptr,H);
+    list2.Display();
+
 
 
     return 0;
 }
+
+void LinkedList :: RecursiveReverse(Node * q , Node *p){
+    if(p!=nullptr){
+        RecursiveReverse(p,p->next);
+        p->next = q;
+    }else{
+        head = q;
+    }
+}
+
 
 void LinkedList :: Reverse(){
     Node *p = head;
