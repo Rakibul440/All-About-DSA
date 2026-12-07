@@ -25,6 +25,8 @@ class LinkedList{
 
         void create(vector<int>);
         void Reverse();
+        void RecursiveReverse(Node * h);
+        Node * getHead();
         void Display();
 
 
@@ -37,6 +39,10 @@ int main(){
 
     LinkedList list = LinkedList(A);
     LinkedList list2 = LinkedList(B);
+
+    Node * H = list2.getHead();
+
+    cout << "H : " << H << endl;
 
     list.Display();
     list2.Display();
@@ -87,4 +93,8 @@ void LinkedList :: Display(){
 
     cout << "\n";
     
+}
+
+Node * LinkedList :: getHead(){
+    return head;
 }
